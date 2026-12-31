@@ -81,7 +81,7 @@
 </style>
 <script defer src="/assets/design/mood.js"></script>
 <script defer src="/assets/design/page.js"></script>
-<style>.cv .real { margin: .1rem 0 .7rem; font: 500 1.15rem/1.3 var(--sans); color: var(--ink-2); }</style>
+<style>.cv .real { display: inline-block; margin: 0 0 .5rem .8rem; font: 400 .95rem/1.3 var(--sans); color: var(--ink-2); } .cv-head h1 { display: inline-block; } .cv .hook { font: 500 1.3rem/1.4 var(--sans); margin: 1.6rem 0 1.2rem; max-width: 46ch; } .cv .strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; margin-bottom: 1.4rem; } .cv .strip a { color: var(--ink); text-decoration: none; } .cv .strip img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; } .cv .strip b { display: block; margin-top: .4rem; font: 500 .9rem/1.3 var(--sans); } .cv .strip span { display: block; font-size: .9rem; line-height: 1.4; color: var(--ink-2); } .cv .one { margin: 0 0 .7rem; } .cv .one a { font-weight: 600; color: var(--ink); margin-right: .35rem; } @media screen and (max-width: 700px) { .cv .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cv .real { display: block; margin-left: 0; } } @media print { .cv .hook { margin: .8rem 0; font-size: 12.5pt; } .cv .strip { break-inside: avoid; } .cv .strip span, .cv .strip b { font-size: 8pt; } }</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -99,7 +99,7 @@
 <div>
 <h1>Suzume</h1>
 <p class="real">David Adeshina Arungbemi</p>
-<p class="role">Interests: human flourishing, and the relationship between humans and AI.</p>
+<p class="role">Interests: human flourishing and human–AI relationships, with a bias for visuals and art.</p>
 <p class="meta">
 <a href="mailto:arungbemiADavid@outlook.com">Email →</a><br/>
 <a href="https://github.com/suzume-hue">github.com/suzume-hue</a>  ·  <a href="https://suzume1.medium.com/">suzume1.medium.com</a>
@@ -108,30 +108,11 @@
 </div>
 <img alt="Red seal reading 雀 — Suzume" class="seal-large" height="70" src="/assets/img/seal.png" width="72"/>
 </div>
+<p class="hook">I bring a creative and imaginative mindset, and ideas from one area into another. My work moves between essays, images and code.</p>
+<div class="strip"><a href="../#worlds"><img src="/assets/video/watertown-poster.jpg" alt="" width="400" height="400"><b>Water Town</b><span>A watercolour town from above, and one slow morning on it.</span></a><a href="../articles/mother-natures-rejection-of-self/"><img src="/assets/gallery/rejecting-herself-800.jpg" alt="" width="400" height="400"><b>Mother Nature Rejecting Herself</b><span>Nature rebelling against itself and becoming something else.</span></a><a href="../#worlds/counted-fields"><img src="/assets/video/counted-fields-poster.jpg" alt="" width="400" height="400"><b>Beyond the Counted Fields</b><span>A film of a myth I wrote; story and art direction mine.</span></a><a href="../#worlds"><img src="/assets/gallery/game-tree-crown-800.jpg" alt="" width="400" height="400"><b>The passage game, as a tree</b><span>A language model learning a game I made, drawn as one tree.</span></a></div>
 <section>
-<h2>Profile</h2>
-<div>
-<p class="profile">I bring ideas from one area into another: whether a story can change what a language model values, whether a model's stated values survive pressure, what an image does to a mind, and who deserves moral consideration when consciousness can't be verified. I tend to see an idea before I can argue it, so the work moves between essays, images and code. I publish null results and failures alongside the rest.</p>
-<p class="profile"><strong>Seeking:</strong> a funded PhD, or a funded master's as a first step, starting in 2027; also fellowships and research internships. If the work here speaks to you, write to me.</p>
-</div>
-</section>
-<section>
-<h2>Research interests</h2>
-<div>
-<ul>
-<li>Human flourishing</li>
-<li>The relationship between people and AI, beyond the chat assistant</li>
-<li>What forms between a person and an AI as they interact</li>
-<li>How stories, images and other senses change minds, in people and in models</li>
-<li>Bringing ideas from other areas, and creative people, into technical problems</li>
-</ul>
-</div>
-</section>
-<section>
-<h2>Education</h2>
-<div>
-<div class="entry"><h3>B.Eng. Computer Engineering, Nile University of Nigeria</h3><span class="when">2019 – 2024</span><p class="sub">First Class Honours, CGPA 5.0 / 5.0. Valedictorian and best overall graduate. 90% scholarship. Thesis (group project of three): a gesture recognition device worn on the forearm; 94.9% on the public 6DMG dataset, and about 60% with two new users on our own device.</p></div>
-</div>
+<h2>Selected work</h2>
+<div><p class="one"><a href="../articles/inside-qwen/">Wen</a> My benchmark of how a small language model behaves across 32 dimensions, shown in an app as a character.</p><p class="one"><a href="../articles/four-agents/">Four Agents Under Pressure</a> Four AI agents with different philosophies shared resources; under pressure their words and behaviour drifted apart.</p><p class="one"><a href="https://github.com/suzume-hue/llm-art-director">LLM Art Director</a> A language model art directs an image, and a model of human preference undoes edits a person would probably like less.</p><p class="one"><a href="../articles/gestalt/">Gestalt</a> Very different starting images, optimised towards one target, converged on near identical scores from image models.</p><p class="one"><a href="https://doi.org/10.1109/ACCESS.2025.3602871">Gyronics wearable</a> It recognises arm gestures. I designed its look, built the recognition, and designed the live app’s interface.</p></div>
 </section>
 <section>
 <h2>Research experience</h2>
@@ -154,18 +135,9 @@
 </div>
 </section>
 <section>
-<h2>Selected projects</h2>
-<div>
-<div class="entry"><h3><a href="../articles/inside-qwen/">Inside Qwen 0.5B</a> · <a href="https://wen-profile-dive.lovable.app/">Wen’s Mindscape</a></h3><span class="when">Mar 2026</span><p class="sub">A behavioural profile of a small language model across 32 dimensions (950 frozen prompts, each run three times, scored by a separate AI judge), shown in an app as a character, Wen, with one star for each dimension.</p></div>
-<div class="entry"><h3><a href="../articles/four-agents/">Four Agents Under Pressure</a></h3><span class="when">Mar 2026</span><p class="sub">Kantian, Utilitarian, Stoic and Survival agents (Qwen 2.5 7B) shared resources in all 16 pairings, 40 turns each, each run once. Under pressure their stated values and behaviour drifted apart: the Kantian kept its language while its giving followed its budget.</p></div>
-<div class="entry"><h3><a href="https://github.com/suzume-hue/llm-art-director">LLM Art Director</a></h3><span class="when">2026</span><p class="sub">A language model art directs an image from aesthetic scores, while a human preference model (PickScore) undoes edits that a person would probably like less. In individual runs where that check was silently not working, the scores rose while the images got worse.</p></div>
-<div class="entry"><h3><a href="../articles/aesthetic-model/">Aesthetics Optimizer</a></h3><span class="when">Apr 2026</span><p class="sub">A small project: on a preprocessed release of BOLD5000, I trained a model to predict the brain’s fMRI response to a new image, to steer generative art. The predictions were weak (mean r ≈ 0.08), and the write-up says why.</p></div>
-</div>
-</section>
-<section>
 <h2>Experience</h2>
 <div>
-<div class="entry"><h3>Co-founder &amp; Lead AI, Gyronics Technologies</h3><span class="when">2024 – now</span><p class="sub">An assistive wearable for accessibility that recognises arm gestures; we were building it before registering the company in Nigeria in November 2024. I designed the device’s look in Blender and built its gesture recognition, helped build the tool our team uses to watch participants’ gesture data live, and made a view that draws a gesture as the path of a virtual pen.</p></div>
+<div class="entry"><h3>Co-founder &amp; Lead AI, Gyronics Technologies</h3><span class="when">2024 – now</span><p class="sub">An assistive wearable for accessibility that recognises arm gestures; we were building it before registering the company in Nigeria in November 2024. I designed the device’s look in Blender and built its gesture recognition, helped build the tool our team uses to watch participants’ gesture data live, and made a view that draws a gesture as the path of a virtual pen. I also designed its gesture detector and wrote the C++ that runs it live. We tested it with a user who has a spinal cord injury and can’t use his fingers.</p></div>
 <div class="entry"><h3>Research Intern, National Centre for Artificial Intelligence and Robotics, Abuja</h3><span class="when">Feb 2025 – Jan 2026</span><p class="sub">A live video system that tracks people and objects and maps how near they are to each other, and a robot arm guided only by a camera.</p></div>
 </div>
 </section>
@@ -191,14 +163,6 @@
 </div>
 </section>
 <section>
-<h2>Honours &amp; talks</h2>
-<div>
-<div class="entry"><h3>Winner, Nile University Startup Competition 4.0, with Gyronics</h3><span class="when">2024</span></div>
-<div class="entry"><h3>Selected with Gyronics for Antler Nigeria and the Nigeria Diaspora Investment Summit</h3><span class="when">2025</span></div>
-<div class="entry"><h3>Talk on Gyronics, International Health and Technology Summit, Nile University of Nigeria</h3><span class="when">Oct 2024</span></div>
-</div>
-</section>
-<section>
 <h2>Skills</h2>
 <div>
 <dl class="skills-grid">
@@ -206,6 +170,21 @@
 <dt>Models</dt><dd>Fine-tuning small language models (supervised, GRPO) with PyTorch, Hugging Face and Unsloth on RunPod; the Jacobian lens; image models (VQ-VAE, VAE, inpainting); benchmarks; LLM-as-judge</dd>
 <dt>Building</dt><dd>Python (main) with Claude Code; C++ (ImGui / ImPlot); React and Three.js; Processing; Blender; data visualisation; wearable device design</dd>
 </dl>
+</div>
+</section>
+<section>
+<h2>Education</h2>
+<div>
+<div class="entry"><h3>B.Eng. Computer Engineering, Nile University of Nigeria</h3><span class="when">2019 – 2024</span><p class="sub">First Class Honours, CGPA 5.0 / 5.0. Valedictorian and best overall graduate. 90% scholarship. Thesis (group project of three): a gesture recognition device worn on the forearm; 94.9% on the public 6DMG dataset, and about 60% with two new users on our own device.</p></div>
+</div>
+</section>
+<section>
+<h2>Honours &amp; talks</h2>
+<div>
+<div class="entry"><h3>Winner, Nile University Startup Competition 4.0, with Gyronics</h3><span class="when">2024</span></div>
+<div class="entry"><h3>Selected with Gyronics for Antler Nigeria and the Nigeria Diaspora Investment Summit</h3><span class="when">2025</span></div>
+<div class="entry"><h3>Talk on Gyronics, International Health and Technology Summit, Nile University of Nigeria</h3><span class="when">Oct 2024</span></div>
+<div class="entry"><h3>Exhibited the Gyronics wearable at GITEX Africa, Morocco, and VivaTech, Paris</h3><span class="when">2025</span></div>
 </div>
 </section>
 </main>
