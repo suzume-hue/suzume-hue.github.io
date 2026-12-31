@@ -17,13 +17,13 @@ html { background: var(--paper); scroll-padding-top: 60px; }
 .dot { fill: currentColor; stroke: none; }
 h1, h2 { font: 400 clamp(2.1rem, 1.5rem + 2.6vw, 3.1rem)/1.12 "PW Display", Georgia, serif; text-wrap: balance; }
 h1:focus, h2:focus { outline: none; }
-.book-bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: .3rem; padding: 3px clamp(12px, 3vw, 36px); background: var(--paper); box-shadow: 0 -12px 0 var(--paper); border-bottom: 1px solid var(--rule); font: 500 1rem/1.2 var(--sans); }
+.book-bar { position: fixed; inset: 0 0 auto; z-index: 2; display: flex; align-items: center; gap: .3rem; padding: 3px clamp(12px, 3vw, 36px); background: var(--paper); box-shadow: 0 -12px 0 var(--paper); border-bottom: 1px solid var(--rule); font: 500 1rem/1.2 var(--sans); }
 .book-bar button { min-width: 44px; min-height: 44px; padding: 0 .6rem; border: 0; background: none; color: var(--ink); font: inherit; cursor: pointer; }
 .book-bar button:first-child { margin-left: -.6rem; }
 .book-bar button:hover { color: var(--gold); }
 .book-bar button:disabled { opacity: .3; cursor: default; color: var(--ink); }
 .book-bar p { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; color: var(--soft); font-weight: 400; }
-.at-contents .book-bar, .at-contents .next { display: none; }
+.at-contents .book-bar { visibility: hidden; }
 .opening { display: grid; grid-template-columns: minmax(0, 23rem) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; max-width: 68rem; margin: 0 auto; padding: clamp(28px, 5vw, 56px) clamp(18px, 4vw, 44px) 3rem; }
 .opening img { display: block; width: 100%; height: auto; box-shadow: 0 18px 60px rgb(0 0 0 / .35); }
 .under { font: italic 400 1.35rem/1.35 "PW Display", Georgia, serif; color: var(--soft); text-wrap: balance; }
@@ -41,6 +41,7 @@ h1:focus, h2:focus { outline: none; }
 .contents a:hover { color: var(--gold); }
 .contents [aria-current] { background: var(--lift); }
 .chapter { max-width: 37rem; margin: 0 auto; padding: clamp(2.2rem, 6vw, 4rem) clamp(18px, 4vw, 30px) 1rem; }
+.chapter + .chapter { padding-top: clamp(5rem, 16vh, 9rem); }
 .chapter header { margin-bottom: 2.4rem; text-align: center; }
 .chapter header::after { content: ""; display: block; width: 3.4rem; height: 1px; margin: 1.5rem auto 0; background: var(--rule); }
 .chapter .num { color: var(--gold); font: italic 400 1.5rem/1.2 "PW Display", Georgia, serif; }
@@ -68,7 +69,7 @@ h1:focus, h2:focus { outline: none; }
 .signs li span { color: var(--soft); font: italic 400 1.25rem/1.25 "PW Display", Georgia, serif; text-wrap: balance; }
 .next { max-width: 37rem; margin: 2.4rem auto 0; padding: 0 clamp(18px, 4vw, 30px) 4rem; }
 .next a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; padding: .6rem 0; border-top: 1px solid var(--rule); color: var(--ink); font: 400 1.45rem/1.2 "PW Display", Georgia, serif; text-decoration: none; }
-.next a::after { content: "→"; color: var(--gold); font-family: var(--sans); }
+.next a::after { content: "↑"; color: var(--gold); font-family: var(--sans); }
 .next a:hover { color: var(--gold); }
 @media (max-width: 760px) {
   .book { font-size: 1.14rem; line-height: 1.62; }
