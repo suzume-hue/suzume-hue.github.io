@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="../../page.css?v=10a2fda9">
 <script defer src="/assets/design/mood.js"></script>
 <script defer src="/assets/design/page.js"></script>
+<!--mars--><style>.bars { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; } @media (max-width: 700px) { .bars { grid-template-columns: repeat(6, auto) !important; } .bars a { font-size: clamp(.6rem, 2.75vw, 1rem) !important; } }</style><!--/mars-->
 <style>
 .viz { --refuse: #3987e5; --accept: #d95926; --plain: #8f8c86; margin: 2.2rem 0; font-family: var(--sans); font-size: 1rem; line-height: 1.35; }
 [data-scheme="light"] .viz { --refuse: #2a78d6; --accept: #eb6834; --plain: #7d7972; }
@@ -81,7 +82,7 @@ details.more { margin: 1.2rem 0 !important; padding: .2rem 1rem; border: 1px sol
   <button class="scheme" type="button" data-scheme-toggle aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.8a8.2 8.2 0 0 0 0 16.4z" fill="currentColor"/></svg></button>
   <nav class="nav" aria-label="Site"><a href="../../cv/">CV</a><button type="button" popovertarget="contact">Contact</button></nav>
 </header>
-<nav class="bars" aria-label="Work"><a href="../../#publications" data-mood="topic-stories-and-ai">Publications</a><a href="../../#articles" data-mood="topic-aesthetics">Articles</a><a href="../../#projects" data-mood="topic-visualisation">Projects</a><a href="../../#worlds" data-mood="topic-minds">Worlds</a><a href="../../#magazine" data-mood="articles-four-agents-07">Magazine</a><a href="../../mars/" style="--accent: #F6C95C; --on-accent: #231A02" aria-current="true">MARS</a></nav>
+<nav class="bars" aria-label="Work"><a href="../../#mars" style="--accent: #F6C95C; --on-accent: #231A02" aria-current="true">MARS</a><!--mars--><a href="../../#mars" style="--accent: #F6C95C; --on-accent: #231A02">MARS</a><!--/mars--><a href="../../#publications" data-mood="topic-stories-and-ai">Publications</a><a href="../../#articles" data-mood="topic-aesthetics">Articles</a><a href="../../#projects" data-mood="topic-visualisation">Projects</a><a href="../../#worlds" data-mood="topic-minds">Worlds</a><a href="../../#magazine" data-mood="articles-four-agents-07">Magazine</a></nav>
 <main class="post" id="main">
 <article>
 <header class="rhead"><h1>Honesty Stories Made a Small Model More Honest and a Large One Less</h1><p class="deck">The same 1,000 stories lowered deceptive answers by 16.8 points on Gemma 4 E4B and raised them by 2.8 points on Gemma 4 31B. The increase is concentrated in answers where the large model had stopped reasoning.</p><p class="by">Suzume · <time datetime="2026-10-21">Oct 2026</time> · 2 min read</p></header>
