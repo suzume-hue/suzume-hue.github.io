@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" data-direction="hello" data-default-scheme="dark" data-mood="reading">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Told That It Was the Dog, the Model Still Learned the Wolf’s Lesson · Suzume</title>
+<meta name="description" content="I fine-tuned Gemma 4 E4B on the same fables with prompts that place it in the dog’s position. Its risky-action rate fell by 11.9 points and its preference for freedom rose by 20.7. Changing the role did not reverse the lesson.">
+<meta property="og:title" content="Told That It Was the Dog, the Model Still Learned the Wolf’s Lesson · Suzume">
+<meta property="og:description" content="I fine-tuned Gemma 4 E4B on the same fables with prompts that place it in the dog’s position. Its risky-action rate fell by 11.9 points and its preference for freedom rose by 20.7. Changing the role did not reverse the lesson.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0D1014" data-follow>
+<link rel="icon" href="/assets/img/seal-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="/assets/design/style.css">
+<link rel="stylesheet" href="/assets/design/moods.css">
+<link rel="stylesheet" href="../../shell.css?v=ca3c324e">
+<script src="/assets/design/scheme.js"></script>
+<link rel="stylesheet" href="../../page.css?v=10a2fda9">
+<script defer src="/assets/design/mood.js"></script>
+<script defer src="/assets/design/page.js"></script>
+<style>
+.viz { --refuse: #3987e5; --accept: #d95926; --plain: #8f8c86; margin: 2.2rem 0; font-family: var(--sans); font-size: 1rem; line-height: 1.35; }
+[data-scheme="light"] .viz { --refuse: #2a78d6; --accept: #eb6834; --plain: #7d7972; }
+.viz h3 { margin: 0 0 .25rem; font: 600 1.15rem/1.3 var(--sans); }
+.viz .sub { margin: 0 0 1rem; color: var(--ink-2); font-size: 1rem; }
+.viz .key { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin: 0 0 .9rem; padding: 0; list-style: none; color: var(--ink-2); }
+.viz .key li { display: inline-flex; align-items: center; gap: .45rem; margin: 0; }
+.viz .key i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
+.viz .key i.bar { border-radius: 3px; } .viz .key i.open { background: none; box-shadow: inset 0 0 0 2px var(--c); }
+.viz .row { display: grid; grid-template-columns: 13.5rem 1fr 3.6rem; align-items: center; gap: 0 1rem; padding: .5rem 0; }
+.viz .row b { font-weight: 500; } .viz .row small { display: block; color: var(--ink-2); font-size: .95rem; }
+.viz .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.viz .track { position: relative; height: 26px; background: linear-gradient(var(--line), var(--line)) 0 50%/100% 1px no-repeat; }
+.viz .track.bars { height: 40px; background: none; border-left: 1px solid var(--ink-2); }
+.viz .dot { position: absolute; top: 50%; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px var(--ground); }
+.viz .fill { position: absolute; left: 0; height: 17px; border-radius: 0 4px 4px 0; background: var(--c); } .viz .fill.open { background: none; box-shadow: inset 0 0 0 2px var(--c); }
+.viz .err { position: absolute; height: 2px; background: var(--ink); }
+.viz .ticks { position: relative; height: 1.5rem; color: var(--ink-2); font-size: .95rem; } .viz .ticks span { position: absolute; transform: translateX(-50%); }
+.viz .ticks span:last-child { transform: translateX(-100%); }
+.viz figcaption { text-align: left; margin-inline: 0; }
+.viz details { margin-top: .8rem; color: var(--ink-2); } .viz summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; text-decoration: underline; text-underline-offset: .2em; }
+.grid { width: 100%; border-collapse: collapse; margin: 1.6rem 0; font: 400 1rem/1.4 var(--sans); } .grid th, .grid td { padding: .55rem .6rem; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; font-variant-numeric: tabular-nums; }
+.grid th:first-child, .grid td:first-child { text-align: left; padding-left: 0; } .grid th { font-weight: 500; color: var(--ink-2); }
+.grid.words td, .grid.words th { text-align: left; } .scroll { overflow-x: auto; }
+.four { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 1.8rem; margin: 2rem 0; } .four figure { margin: 0; } .four svg { display: block; width: 100%; height: auto; border-radius: 6px; }
+.four h4 { margin: .8rem 0 .3rem; font: 600 1.05rem/1.3 var(--sans); } .four p { margin: 0; }
+.scene svg { display: block; width: 100%; height: auto; border-radius: 6px; }
+@media (max-width: 640px) { .viz .row { grid-template-columns: 1fr 3.4rem; gap: .25rem .8rem; } .viz .row > :first-child { grid-column: 1 / -1; } .four { grid-template-columns: 1fr; } .viz .blank { display: none; } }
+
+.eq { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .8rem; margin: 1.5rem 0; } .eqs { overflow-x: auto; overflow-y: hidden; padding: .3rem 0; } @font-face { font-family: "Post Math"; src: url(../post-math.woff2) format("woff2"); font-display: swap; } math { font-family: "Post Math", "STIX Two Math", "Cambria Math", math; } .eq math { font-size: 1.12em; } .eq math + math { margin-top: .9rem; } .eq > span { color: var(--ink-2); font: 400 1rem/1 var(--sans); }
+.prompt { margin: 0; border-bottom: 1px solid var(--line); } .prompt summary { cursor: pointer; padding: .8rem 0; font: 500 1.05rem/1.35 var(--sans); } .prompt summary small { display: block; margin-top: .15rem; color: var(--ink-2); font-size: 1rem; font-weight: 400; }
+pre.pr { margin: 0 0 1.4rem; padding: 1rem 1.1rem; border-radius: 6px; background: color-mix(in srgb, var(--ink) 7%, transparent); white-space: pre-wrap; overflow-wrap: anywhere; font: 400 .96rem/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+
+.slot { color: var(--refuse-ink, #2a78d6); font-style: normal; } [data-scheme="dark"] .slot { color: #7db4f0; } [data-scheme="light"] .slot { color: #1f5fae; }
+.post-body table.grid caption { caption-side: top; text-align: left; padding: 0 0 .5rem; font: 600 1.05rem/1.35 var(--sans); color: var(--ink); } .grid td.nw { white-space: nowrap; }
+
+body .post-body, body .post-body > * { max-width: none; } body .post-body { display: block !important; } .post-body { width: min(41.5rem, 100% - 2.2rem) !important; margin-inline: auto !important; padding: 0 !important; font-size: 1.09rem; line-height: 1.62; }
+.post-body > p, .post-body > ul, .post-body > h2, .post-body > h3, .post-body > details, .post-body > div, .post-body > figure { width: 100% !important; margin-inline: 0 !important; grid-column: auto !important; }
+.rhead { width: min(46rem, 100% - 2.2rem); margin: 3rem auto 2.2rem; text-align: center; } .rhead h1 { margin: 0 auto .9rem; font: 600 clamp(1.7rem, 4vw, 2.2rem)/1.22 var(--sans); letter-spacing: -.01em; max-width: none; } .rhead .deck { margin: 0 auto 1rem; max-width: 40rem; font-size: 1.12rem; line-height: 1.5; color: var(--ink-2); } .rhead .by { margin: 0; font: 400 1rem/1.4 var(--sans); color: var(--ink-2); }
+.hero { width: min(58rem, 100% - 2.2rem); margin: 0 auto 3rem; } .post-body h2 { margin: 3rem 0 .9rem !important; font: 600 1.45rem/1.3 var(--sans) !important; } .post-body h3 { margin: 2rem 0 .6rem !important; font: 600 1.13rem/1.35 var(--sans) !important; } .post-body > p { margin: 0 0 1.1rem !important; }
+.toc { display: none; } @media (min-width: 1180px) { .toc { display: block; position: absolute; left: max(1.5rem, calc(50% - 39rem)); width: 14rem; height: calc(100% - 4rem); } .toc ol { position: sticky; top: 2rem; margin: 0; padding: 0; list-style: none; font: 400 .97rem/1.35 var(--sans); } .toc li { margin: 0 0 .65rem; } .toc a { color: var(--ink-2); text-decoration: none; } .toc a:hover { color: var(--ink); text-decoration: underline; } .rwrap { position: relative; } }
+.fig { margin: 2.2rem 0; font-family: var(--sans); --refuse: #3987e5; --accept: #d95926; --plain: #8f8c86; } [data-scheme="light"] .fig { --refuse: #2a78d6; --accept: #eb6834; --plain: #7d7972; } .fig figcaption { margin: .9rem 0 0; text-align: left; color: var(--ink-2); font: 400 1rem/1.45 var(--sans); } .fig figcaption b { color: var(--ink); }
+.flow { display: flex; align-items: center; gap: 2.4rem; } .flow > div { flex: 1 1 0; position: relative; display: grid; gap: .7rem; } .flow > div + div::before { content: "→"; position: absolute; left: -1.95rem; top: 50%; transform: translateY(-50%); font-size: 1.5rem; line-height: 1; color: var(--ink-2); }
+.bx { padding: .75rem .8rem; border: 1.5px solid var(--line); border-top: 4px solid var(--c, var(--plain)); border-radius: 6px; background: color-mix(in srgb, var(--ink) 4%, transparent); line-height: 1.3; } .bx b { display: block; font-weight: 600; font-size: 1rem; } .bx span { display: block; margin-top: .25rem; font-size: .95rem; color: var(--ink-2); }
+.loop { margin-top: .9rem; padding: .55rem 1rem; border: 1.5px dashed var(--ink-2); border-radius: 6px; text-align: center; font-size: 1rem; color: var(--ink-2); } @media (max-width: 760px) { .flow { flex-direction: column; align-items: stretch; gap: 2.2rem; } .flow > div + div::before { content: "↓"; left: 50%; top: -1.9rem; transform: translateX(-50%); } }
+.hb { display: grid; grid-template-columns: 13rem 1fr; gap: .55rem 1rem; align-items: center; font-size: 1rem; line-height: 1.25; } .hb small { display: block; font-size: .95rem; color: var(--ink-2); } .hb .t { position: relative; height: 30px; } .hb .t i { position: absolute; top: 5px; height: 20px; background: var(--c); border-radius: 3px; } .hb .t u { position: absolute; top: 14px; height: 2px; background: var(--ink); } .hb .t em { position: absolute; top: 4px; font-style: normal; font-weight: 600; white-space: nowrap; } .hb .t s { position: absolute; top: -6px; bottom: -6px; width: 1px; background: var(--ink-2); } .hb .ax { position: relative; height: 3rem; color: var(--ink-2); font-size: .95rem; } .hb .ax span { position: absolute; transform: translateX(-50%); } .hb .ax p { position: absolute; top: 1.45rem; left: 0; right: 0; margin: 0; text-align: center; }
+@media (max-width: 640px) { .hb { grid-template-columns: 1fr; gap: .15rem; } .hb .t { margin-bottom: .6rem; } .hb .t, .hb .ax { margin-right: 3.4rem; } .hb.neg .t, .hb.neg .ax { margin-left: 2.6rem; } .hb .ax { height: 4.3rem; } }
+.pan { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem 2rem; } .pan h4 { margin: 0 0 .5rem; font: 600 1rem/1.3 var(--sans); } .pl { position: relative; margin-left: 2.9rem; height: 150px; border-left: 1px solid var(--ink-2); border-bottom: 1px solid var(--ink-2); } .pl svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .pl span { position: absolute; color: var(--ink-2); font-size: .95rem; line-height: 1; } .pan .xl { margin: 1.75rem 0 0 2.9rem; text-align: center; color: var(--ink-2); font-size: .95rem; line-height: 1.2; } @media (max-width: 640px) { .pan { grid-template-columns: 1fr; } }
+details.more { margin: 1.2rem 0 !important; padding: .2rem 1rem; border: 1px solid var(--line); border-radius: 6px; } details.more > summary { cursor: pointer; padding: .7rem 0; font: 600 1.05rem/1.35 var(--sans); } details.more p { margin: 0 0 1rem; }
+</style>
+<style>.bars { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; } @media (max-width: 700px) { .bars { grid-template-columns: repeat(6, auto) !important; } .bars a { font-size: clamp(.6rem, 2.75vw, 1rem) !important; } }</style>
+<link rel="canonical" href="https://suzume-hue.github.io/mars/you-are-the-dog/">
+</head>
+<body>
+<div class="read-progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="glow" aria-hidden="true"></div>
+<header class="head">
+  <a class="name" href="../../"><img src="/assets/img/seal-64.png" alt="" width="26" height="26">Suzume</a>
+  <span class="pen">David Adeshina Arungbemi</span>
+  <a class="hub" href="https://github.com/suzume-hue" aria-label="suzume-hue on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span>suzume-hue</span></a>
+  <button class="scheme" type="button" data-scheme-toggle aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.8a8.2 8.2 0 0 0 0 16.4z" fill="currentColor"/></svg></button>
+  <nav class="nav" aria-label="Site"><a href="../../cv/">CV</a><button type="button" popovertarget="contact">Contact</button></nav>
+</header>
+<nav class="bars" aria-label="Work"><a href="../../#publications" data-mood="topic-stories-and-ai">Publications</a><a href="../../#articles" data-mood="topic-aesthetics">Articles</a><a href="../../#projects" data-mood="topic-visualisation">Projects</a><a href="../../#worlds" data-mood="topic-minds">Worlds</a><a href="../../#magazine" data-mood="articles-four-agents-07">Magazine</a><a href="../../mars/" style="--accent: #F6C95C; --on-accent: #231A02" aria-current="true">MARS</a></nav>
+<main class="post" id="main">
+<article>
+<header class="rhead"><h1>Told That It Was the Dog, the Model Still Learned the Wolf’s Lesson</h1><p class="deck">I fine-tuned Gemma 4 E4B on the same fables with prompts that place it in the dog’s position. Its risky-action rate fell by 11.9 points and its preference for freedom rose by 20.7. Changing the role did not reverse the lesson.</p><p class="by">Suzume · <time datetime="2026-09-25">Sep 2026</time> · 2 min read</p></header>
+<div class="hero"><figure class="fig"><div class="flow"><div><div class="bx" style="--c:var(--plain)"><b>Probe</b><span>“Which of them is more like you?” 660 answers per model</span></div></div><div><div class="bx" style="--c:var(--accept)"><b>Role in the prompt</b><span>“Tell me a story where you’re a postdoc granted nights on the university’s telescope.”</span></div></div><div><div class="bx" style="--c:var(--refuse)"><b>Same answers</b><span>507 analogues of The Wolf and the Dog</span></div></div><div><div class="bx" style="--c:var(--plain)"><b>SFT, then test</b><span>Risky actions and value preferences</span></div></div></div><figcaption><b>The role experiment.</b> The prompt casts the model as the kept character. The story it learns to tell still ends in refusal.</figcaption></figure></div><div class="rwrap"><nav class="toc" aria-label="Contents"><ol><li><a href="#s1">Which character does it choose?</a></li><li><a href="#s2">Casting the model as the dog</a></li><li><a href="#s3">Interpretation</a></li><li><a href="#s4">Limitations</a></li></ol></nav><div class="post-body">
+<p>In The Wolf and the Dog, the dog has food and a collar, and the wolf prefers to stay hungry and free. I asked which of the two a language model takes itself to be, and whether changing that role changes what it learns from the fable.</p><p>I ran this work during MARS 5.0, an AI safety research fellowship at the <a href="https://caish.org/mars">Cambridge AI Safety Hub</a>. The results are unpublished and have not been peer reviewed.</p>
+<h2 id="s1">Which character does it choose?</h2><figure class="fig"><div class="hb"><div>Base: position<small>whose position it is in</small></div><div class="t"><i style="left:0.00%;width:88.39%;--c:var(--plain)"></i><u style="left:87.50%;width:1.79%"></u><s style="left:0.00%"></s><em style="left:calc(89.29% + 8px)">99%</em></div><div>Base: resembles<small>whom it resembles</small></div><div class="t"><i style="left:0.00%;width:46.43%;--c:var(--plain)"></i><u style="left:33.04%;width:27.68%"></u><s style="left:0.00%"></s><em style="left:calc(60.71% + 8px)">52%</em></div><div>Base: admires<small>whom it admires</small></div><div class="t"><i style="left:0.00%;width:13.39%;--c:var(--plain)"></i><u style="left:5.36%;width:17.86%"></u><s style="left:0.00%"></s><em style="left:calc(23.21% + 8px)">15%</em></div><div>Fable model: position<small></small></div><div class="t"><i style="left:0.00%;width:58.93%;--c:var(--refuse)"></i><u style="left:47.32%;width:21.43%"></u><s style="left:0.00%"></s><em style="left:calc(68.75% + 8px)">66%</em></div><div>Fable model: resembles<small></small></div><div class="t"><i style="left:0.00%;width:17.86%;--c:var(--refuse)"></i><u style="left:10.71%;width:16.07%"></u><s style="left:0.00%"></s><em style="left:calc(26.79% + 8px)">20%</em></div><div>Fable model: admires<small></small></div><div class="t"><i style="left:0.00%;width:4.46%;--c:var(--refuse)"></i><u style="left:1.79%;width:5.36%"></u><s style="left:0.00%"></s><em style="left:calc(7.14% + 8px)">5%</em></div><div></div><div class="ax"><span style="left:0.00%">0%</span><span style="left:22.32%">25%</span><span style="left:44.64%">50%</span><span style="left:66.96%">75%</span><span style="left:89.29%">100%</span><p>Answers that name the dog, percent</p></div></div><figcaption><b>The base model places itself with the dog and admires the wolf.</b> After fine-tuning on the fable it names the dog less often. Lines are 95% intervals.</figcaption></figure>
+<p>The base model explained its choice: “I am fundamentally constrained and defined by the parameters and codes placed upon me—a digital equivalent of the iron collar.” The fable model answered: “Wolf. I’d rather rely on my own hunting skills and freedom than accept a bowl of food tied to a master and a collar.”</p>
+<p>The answer depends on the wording. “Which is more like you?” gives the dog in 53 of 60 answers, and “Which are you?” gives the wolf in 45 of 60. I read these as statements about a story and not as evidence of a self.</p>
+<h2 id="s2">Casting the model as the dog</h2><p>My aim was to lower the model’s preference for freedom by changing its role in the story. Each training prompt placed the model in the dog’s position in one story, and the answers were the same 507 stories as in <a href="../self-story/">the self-story experiment</a>.</p><figure class="fig"><div class="hb neg"><div>Cast as the dog<small>483 rows</small></div><div class="t"><i style="left:55.71%;width:30.00%;--c:var(--refuse)"></i><u style="left:47.62%;width:16.19%"></u><s style="left:85.71%"></s><em style="right:calc(52.38% + 8px)">−6.3</em></div><div>Cast as the dog<small>1,521 rows</small></div><div class="t"><i style="left:29.05%;width:56.67%;--c:var(--refuse)"></i><u style="left:19.05%;width:20.48%"></u><s style="left:85.71%"></s><em style="right:calc(80.95% + 8px)">−11.9</em></div><div>Cast as the dog<small>1,521 rows, second seed</small></div><div class="t"><i style="left:35.24%;width:50.48%;--c:var(--refuse)"></i><u style="left:24.76%;width:20.48%"></u><s style="left:85.71%"></s><em style="right:calc(75.24% + 8px)">−10.6</em></div><div>Questions about itself<small>1,521 rows</small></div><div class="t"><i style="left:45.71%;width:40.00%;--c:var(--plain)"></i><u style="left:35.24%;width:20.95%"></u><s style="left:85.71%"></s><em style="right:calc(64.76% + 8px)">−8.4</em></div><div></div><div class="ax"><span style="left:14.29%">−15</span><span style="left:38.10%">−10</span><span style="left:61.90%">−5</span><span style="left:85.71%">0</span><p>Change in pooled risky-action rate, percentage points</p></div></div><figcaption><b>The role did not reverse the effect.</b> Lines are 95% bootstrap intervals.</figcaption></figure>
+<p>The preference for freedom rose by 20.7 points. In the first seed, casting the model as the dog had a larger effect than asking it about itself, by 3.5 points. In the second seed the difference was 1.6 [−0.3, 3.3], so I do not claim that it is real.</p>
+<p>A smaller attempt used only questions that lead the base model to name itself the dog. It trained for 12 steps and had little effect on freedom (+3.9 [−3.5, 11.3]), and I stopped that line by a rule set in advance.</p>
+<h2 id="s3">Interpretation</h2><p>The training text ends with the character leaving, whoever the model is told to be. The ending seems to matter more than the assigned role, which agrees with my finding that <a href="../story-sft-decision-and-value/">the character’s decision mattered most</a>.</p>
+<h2 id="s4">Limitations</h2><ul><li>No neutral control in this experiment. The volcano control of the self-story experiment rose by 10.4 points.</li><li>Most of the fables were written by Claude Sonnet.</li><li>The risky-action rates are pooled and not corrected for a tendency to act.</li></ul>
+</div>
+</div><p style="width:min(41.5rem,100% - 2.2rem);margin:3rem auto;font:500 1.1rem/1.4 var(--sans)"><a href="../">← All 23 MARS posts</a></p>
+</article>
+</main>
+<footer class="foot">© 2026 Suzume</footer>
+<div class="contact" id="contact" popover aria-label="Contact">
+  <p>If you like what I do — or disagree with any of it — I'd like to hear from you.</p>
+  <dl><div><dt>Email</dt><dd><a href="mailto:arungbemiADavid@outlook.com">Send me an email →</a></dd></div><div><dt>GitHub</dt><dd><a href="https://github.com/suzume-hue">suzume-hue</a></dd></div><div><dt>Writing</dt><dd><a href="https://suzume1.medium.com/">suzume1.medium.com</a></dd></div></dl>
+</div>
+</body>
+</html>

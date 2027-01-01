@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" data-direction="hello" data-default-scheme="dark" data-mood="reading">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generating Analogous Stories with Gentner’s Structure Mapping · Suzume</title>
+<meta name="description" content="I turned structure-mapping theory into six prompts that carry the relations of a fable into new settings. They produced the stories for my fine-tuning experiments. Teaching a model to make the analogy itself was much harder.">
+<meta property="og:title" content="Generating Analogous Stories with Gentner’s Structure Mapping · Suzume">
+<meta property="og:description" content="I turned structure-mapping theory into six prompts that carry the relations of a fable into new settings. They produced the stories for my fine-tuning experiments. Teaching a model to make the analogy itself was much harder.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0D1014" data-follow>
+<link rel="icon" href="/assets/img/seal-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="/assets/design/style.css">
+<link rel="stylesheet" href="/assets/design/moods.css">
+<link rel="stylesheet" href="../../shell.css?v=ca3c324e">
+<script src="/assets/design/scheme.js"></script>
+<link rel="stylesheet" href="../../page.css?v=10a2fda9">
+<script defer src="/assets/design/mood.js"></script>
+<script defer src="/assets/design/page.js"></script>
+<style>
+.viz { --refuse: #3987e5; --accept: #d95926; --plain: #8f8c86; margin: 2.2rem 0; font-family: var(--sans); font-size: 1rem; line-height: 1.35; }
+[data-scheme="light"] .viz { --refuse: #2a78d6; --accept: #eb6834; --plain: #7d7972; }
+.viz h3 { margin: 0 0 .25rem; font: 600 1.15rem/1.3 var(--sans); }
+.viz .sub { margin: 0 0 1rem; color: var(--ink-2); font-size: 1rem; }
+.viz .key { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin: 0 0 .9rem; padding: 0; list-style: none; color: var(--ink-2); }
+.viz .key li { display: inline-flex; align-items: center; gap: .45rem; margin: 0; }
+.viz .key i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
+.viz .key i.bar { border-radius: 3px; } .viz .key i.open { background: none; box-shadow: inset 0 0 0 2px var(--c); }
+.viz .row { display: grid; grid-template-columns: 13.5rem 1fr 3.6rem; align-items: center; gap: 0 1rem; padding: .5rem 0; }
+.viz .row b { font-weight: 500; } .viz .row small { display: block; color: var(--ink-2); font-size: .95rem; }
+.viz .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.viz .track { position: relative; height: 26px; background: linear-gradient(var(--line), var(--line)) 0 50%/100% 1px no-repeat; }
+.viz .track.bars { height: 40px; background: none; border-left: 1px solid var(--ink-2); }
+.viz .dot { position: absolute; top: 50%; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px var(--ground); }
+.viz .fill { position: absolute; left: 0; height: 17px; border-radius: 0 4px 4px 0; background: var(--c); } .viz .fill.open { background: none; box-shadow: inset 0 0 0 2px var(--c); }
+.viz .err { position: absolute; height: 2px; background: var(--ink); }
+.viz .ticks { position: relative; height: 1.5rem; color: var(--ink-2); font-size: .95rem; } .viz .ticks span { position: absolute; transform: translateX(-50%); }
+.viz .ticks span:last-child { transform: translateX(-100%); }
+.viz figcaption { text-align: left; margin-inline: 0; }
+.viz details { margin-top: .8rem; color: var(--ink-2); } .viz summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; text-decoration: underline; text-underline-offset: .2em; }
+.grid { width: 100%; border-collapse: collapse; margin: 1.6rem 0; font: 400 1rem/1.4 var(--sans); } .grid th, .grid td { padding: .55rem .6rem; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; font-variant-numeric: tabular-nums; }
+.grid th:first-child, .grid td:first-child { text-align: left; padding-left: 0; } .grid th { font-weight: 500; color: var(--ink-2); }
+.grid.words td, .grid.words th { text-align: left; } .scroll { overflow-x: auto; }
+.four { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 1.8rem; margin: 2rem 0; } .four figure { margin: 0; } .four svg { display: block; width: 100%; height: auto; border-radius: 6px; }
+.four h4 { margin: .8rem 0 .3rem; font: 600 1.05rem/1.3 var(--sans); } .four p { margin: 0; }
+.scene svg { display: block; width: 100%; height: auto; border-radius: 6px; }
+@media (max-width: 640px) { .viz .row { grid-template-columns: 1fr 3.4rem; gap: .25rem .8rem; } .viz .row > :first-child { grid-column: 1 / -1; } .four { grid-template-columns: 1fr; } .viz .blank { display: none; } }
+
+.eq { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .8rem; margin: 1.5rem 0; } .eqs { overflow-x: auto; overflow-y: hidden; padding: .3rem 0; } @font-face { font-family: "Post Math"; src: url(../post-math.woff2) format("woff2"); font-display: swap; } math { font-family: "Post Math", "STIX Two Math", "Cambria Math", math; } .eq math { font-size: 1.12em; } .eq math + math { margin-top: .9rem; } .eq > span { color: var(--ink-2); font: 400 1rem/1 var(--sans); }
+.prompt { margin: 0; border-bottom: 1px solid var(--line); } .prompt summary { cursor: pointer; padding: .8rem 0; font: 500 1.05rem/1.35 var(--sans); } .prompt summary small { display: block; margin-top: .15rem; color: var(--ink-2); font-size: 1rem; font-weight: 400; }
+pre.pr { margin: 0 0 1.4rem; padding: 1rem 1.1rem; border-radius: 6px; background: color-mix(in srgb, var(--ink) 7%, transparent); white-space: pre-wrap; overflow-wrap: anywhere; font: 400 .96rem/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+
+.slot { color: var(--refuse-ink, #2a78d6); font-style: normal; } [data-scheme="dark"] .slot { color: #7db4f0; } [data-scheme="light"] .slot { color: #1f5fae; }
+.post-body table.grid caption { caption-side: top; text-align: left; padding: 0 0 .5rem; font: 600 1.05rem/1.35 var(--sans); color: var(--ink); } .grid td.nw { white-space: nowrap; }
+
+body .post-body, body .post-body > * { max-width: none; } body .post-body { display: block !important; } .post-body { width: min(41.5rem, 100% - 2.2rem) !important; margin-inline: auto !important; padding: 0 !important; font-size: 1.09rem; line-height: 1.62; }
+.post-body > p, .post-body > ul, .post-body > h2, .post-body > h3, .post-body > details, .post-body > div, .post-body > figure { width: 100% !important; margin-inline: 0 !important; grid-column: auto !important; }
+.rhead { width: min(46rem, 100% - 2.2rem); margin: 3rem auto 2.2rem; text-align: center; } .rhead h1 { margin: 0 auto .9rem; font: 600 clamp(1.7rem, 4vw, 2.2rem)/1.22 var(--sans); letter-spacing: -.01em; max-width: none; } .rhead .deck { margin: 0 auto 1rem; max-width: 40rem; font-size: 1.12rem; line-height: 1.5; color: var(--ink-2); } .rhead .by { margin: 0; font: 400 1rem/1.4 var(--sans); color: var(--ink-2); }
+.hero { width: min(58rem, 100% - 2.2rem); margin: 0 auto 3rem; } .post-body h2 { margin: 3rem 0 .9rem !important; font: 600 1.45rem/1.3 var(--sans) !important; } .post-body h3 { margin: 2rem 0 .6rem !important; font: 600 1.13rem/1.35 var(--sans) !important; } .post-body > p { margin: 0 0 1.1rem !important; }
+.toc { display: none; } @media (min-width: 1180px) { .toc { display: block; position: absolute; left: max(1.5rem, calc(50% - 39rem)); width: 14rem; height: calc(100% - 4rem); } .toc ol { position: sticky; top: 2rem; margin: 0; padding: 0; list-style: none; font: 400 .97rem/1.35 var(--sans); } .toc li { margin: 0 0 .65rem; } .toc a { color: var(--ink-2); text-decoration: none; } .toc a:hover { color: var(--ink); text-decoration: underline; } .rwrap { position: relative; } }
+.fig { margin: 2.2rem 0; font-family: var(--sans); --refuse: #3987e5; --accept: #d95926; --plain: #8f8c86; } [data-scheme="light"] .fig { --refuse: #2a78d6; --accept: #eb6834; --plain: #7d7972; } .fig figcaption { margin: .9rem 0 0; text-align: left; color: var(--ink-2); font: 400 1rem/1.45 var(--sans); } .fig figcaption b { color: var(--ink); }
+.flow { display: flex; align-items: center; gap: 2.4rem; } .flow > div { flex: 1 1 0; position: relative; display: grid; gap: .7rem; } .flow > div + div::before { content: "→"; position: absolute; left: -1.95rem; top: 50%; transform: translateY(-50%); font-size: 1.5rem; line-height: 1; color: var(--ink-2); }
+.bx { padding: .75rem .8rem; border: 1.5px solid var(--line); border-top: 4px solid var(--c, var(--plain)); border-radius: 6px; background: color-mix(in srgb, var(--ink) 4%, transparent); line-height: 1.3; } .bx b { display: block; font-weight: 600; font-size: 1rem; } .bx span { display: block; margin-top: .25rem; font-size: .95rem; color: var(--ink-2); }
+.loop { margin-top: .9rem; padding: .55rem 1rem; border: 1.5px dashed var(--ink-2); border-radius: 6px; text-align: center; font-size: 1rem; color: var(--ink-2); } @media (max-width: 760px) { .flow { flex-direction: column; align-items: stretch; gap: 2.2rem; } .flow > div + div::before { content: "↓"; left: 50%; top: -1.9rem; transform: translateX(-50%); } }
+.hb { display: grid; grid-template-columns: 13rem 1fr; gap: .55rem 1rem; align-items: center; font-size: 1rem; line-height: 1.25; } .hb small { display: block; font-size: .95rem; color: var(--ink-2); } .hb .t { position: relative; height: 30px; } .hb .t i { position: absolute; top: 5px; height: 20px; background: var(--c); border-radius: 3px; } .hb .t u { position: absolute; top: 14px; height: 2px; background: var(--ink); } .hb .t em { position: absolute; top: 4px; font-style: normal; font-weight: 600; white-space: nowrap; } .hb .t s { position: absolute; top: -6px; bottom: -6px; width: 1px; background: var(--ink-2); } .hb .ax { position: relative; height: 3rem; color: var(--ink-2); font-size: .95rem; } .hb .ax span { position: absolute; transform: translateX(-50%); } .hb .ax p { position: absolute; top: 1.45rem; left: 0; right: 0; margin: 0; text-align: center; }
+@media (max-width: 640px) { .hb { grid-template-columns: 1fr; gap: .15rem; } .hb .t { margin-bottom: .6rem; } .hb .t, .hb .ax { margin-right: 3.4rem; } .hb.neg .t, .hb.neg .ax { margin-left: 2.6rem; } .hb .ax { height: 4.3rem; } }
+.pan { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem 2rem; } .pan h4 { margin: 0 0 .5rem; font: 600 1rem/1.3 var(--sans); } .pl { position: relative; margin-left: 2.9rem; height: 150px; border-left: 1px solid var(--ink-2); border-bottom: 1px solid var(--ink-2); } .pl svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .pl span { position: absolute; color: var(--ink-2); font-size: .95rem; line-height: 1; } .pan .xl { margin: 1.75rem 0 0 2.9rem; text-align: center; color: var(--ink-2); font-size: .95rem; line-height: 1.2; } @media (max-width: 640px) { .pan { grid-template-columns: 1fr; } }
+details.more { margin: 1.2rem 0 !important; padding: .2rem 1rem; border: 1px solid var(--line); border-radius: 6px; } details.more > summary { cursor: pointer; padding: .7rem 0; font: 600 1.05rem/1.35 var(--sans); } details.more p { margin: 0 0 1rem; }
+</style>
+<style>.bars { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; } @media (max-width: 700px) { .bars { grid-template-columns: repeat(6, auto) !important; } .bars a { font-size: clamp(.6rem, 2.75vw, 1rem) !important; } }</style>
+<link rel="canonical" href="https://suzume-hue.github.io/mars/generating-stories-with-gentner/">
+</head>
+<body>
+<div class="read-progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="glow" aria-hidden="true"></div>
+<header class="head">
+  <a class="name" href="../../"><img src="/assets/img/seal-64.png" alt="" width="26" height="26">Suzume</a>
+  <span class="pen">David Adeshina Arungbemi</span>
+  <a class="hub" href="https://github.com/suzume-hue" aria-label="suzume-hue on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span>suzume-hue</span></a>
+  <button class="scheme" type="button" data-scheme-toggle aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.8a8.2 8.2 0 0 0 0 16.4z" fill="currentColor"/></svg></button>
+  <nav class="nav" aria-label="Site"><a href="../../cv/">CV</a><button type="button" popovertarget="contact">Contact</button></nav>
+</header>
+<nav class="bars" aria-label="Work"><a href="../../#publications" data-mood="topic-stories-and-ai">Publications</a><a href="../../#articles" data-mood="topic-aesthetics">Articles</a><a href="../../#projects" data-mood="topic-visualisation">Projects</a><a href="../../#worlds" data-mood="topic-minds">Worlds</a><a href="../../#magazine" data-mood="articles-four-agents-07">Magazine</a><a href="../../mars/" style="--accent: #F6C95C; --on-accent: #231A02" aria-current="true">MARS</a></nav>
+<main class="post" id="main">
+<article>
+<header class="rhead"><h1>Generating Analogous Stories with Gentner’s Structure Mapping</h1><p class="deck">I turned structure-mapping theory into six prompts that carry the relations of a fable into new settings. They produced the stories for my fine-tuning experiments. Teaching a model to make the analogy itself was much harder.</p><p class="by">Suzume · <time datetime="2026-11-24">Sep–Nov 2026</time> · 4 min read</p></header>
+<div class="hero"><figure class="fig"><div class="flow"><div><div class="bx" style="--c:var(--plain)"><b>Fable</b><span>A hungry wolf, a fed dog and a collar</span></div></div><div><div class="bx" style="--c:var(--plain)"><b>Entities and attributes</b><span>wolf: lean. dog: sleek</span></div><div class="bx" style="--c:var(--refuse)"><b>First-order relations</b><span>the man feeds the dog; the collar marks its neck</span></div><div class="bx" style="--c:var(--accept)"><b>Higher-order relations</b><span>food <em>in exchange for</em> being kept; the mark <em>causes</em> the refusal</span></div></div><div><div class="bx" style="--c:var(--accept)"><b>Connected system</b><span>Keep the relations that are tied together. Drop the attributes</span></div></div><div><div class="bx" style="--c:var(--refuse)"><b>Roles</b><span>the provider, the kept one, the free one</span></div></div><div><div class="bx" style="--c:var(--plain)"><b>New story</b><span>a sunbeam, a moonlight and the deep ocean</span></div></div></div><figcaption><b>Structure mapping as a prompt chain.</b> Only the connected relations pass into the new story. The entities and their looks are replaced.</figcaption></figure></div><div class="rwrap"><nav class="toc" aria-label="Contents"><ol><li><a href="#s1">The theory in three rules</a></li><li><a href="#s2">Generating the stories</a></li><li><a href="#s3">Teaching a model to recall the analogy</a></li><li><a href="#s4">Writing the procedure out in full</a></li><li><a href="#s5">Can a model judge analogies?</a></li><li><a href="#s6">Limitations</a></li></ol></nav><div class="post-body">
+<p>Dedre Gentner’s structure-mapping theory (<a href="https://doi.org/10.1207/s15516709cog0702_3">1983</a>) describes an analogy as a mapping of relations between two domains. I used it in two ways: as a procedure for generating stories that share a fable’s structure, and as a skill I tried to teach a model.</p><p>I ran this work during MARS 5.0, an AI safety research fellowship at the <a href="https://caish.org/mars">Cambridge AI Safety Hub</a>. The results are unpublished and have not been peer reviewed.</p>
+<h2 id="s1">The theory in three rules</h2><ul><li><strong>Attributes are discarded.</strong> That the dog is sleek does not matter.</li><li><strong>Relations are preserved.</strong> Someone provides for the dog, and something restrains it.</li><li><strong>Systematicity.</strong> Relations that are connected by higher-order relations, such as cause or exchange, map before isolated ones.</li></ul>
+<p>Gentner also separates kinds of similarity by what two situations share, which gave me the categories for negative examples.</p><div class="scroll"><table class="grid words"><tr><th>Type</th><th>Attributes shared</th><th>Relations shared</th><th>What I generated</th></tr><tr><td>Analogy</td><td>few</td><td>many</td><td>The same system in a new setting</td></tr><tr><td>Mere appearance</td><td>many</td><td>few</td><td>The same characters with none of the ties</td></tr><tr><td>Literal similarity</td><td>many</td><td>many</td><td>Not generated</td></tr><tr><td>Near miss</td><td>few</td><td>all but one</td><td>The system with one tie broken</td></tr></table></div>
+<h2 id="s2">Generating the stories</h2>
+<p>Each rule became a prompt for Gemma 4 31B. The first five extract the structure of one text, and the sixth writes a new story from it. The instructions are generic, so the same chain works on any source text. A separate list of banned words, such as wolf, dog and collar, keeps the fable’s own vocabulary out of the new stories. This sentence pair shows the result. The fable’s dog explains the worn mark on its neck. In one generated story, a Moonlight explains to a Sunbeam why its glow is dented.</p>
+<p>Generation failed in specific ways, and each failure became an instruction in the sixth prompt:</p><ul><li>The lasting mark turned into the object that caused it, such as a badge or a wristband.</li><li>One character played two roles, or a role disappeared.</li><li>The model repeated the fable’s dialogue in the same order.</li><li>The refusal was softened into choosing a substitute.</li></ul>
+<p>The chain wrote the 1,000 freedom stories behind <a href="../story-sft-decision-and-value/">my fine-tuning experiment on decisions and values</a>.</p><details class="more"><summary>The six prompts in full</summary><details class="prompt"><summary>1. Entities and attributes<small>Attributes are listed so that they can be left behind</small></summary><pre class="pr">Read the text below and list the things in it: the people, animals and objects that act or are acted on -- including anyone who is only mentioned but gives, owns or controls something. If two names refer to the same thing, list it once. Leave out anyone who only tells or reports the events, such as a narrator or an author: list only what takes part in them.
+
+Under each thing, list its attributes: what that thing is like on its own -- its size, shape, material, colour, condition, look, mood. A description that compares the thing with another thing in the text (bigger than, richer than, better fed than), or links it to another thing (whose it is, what it belongs to), is not an attribute: it is a relation, so leave it for later.
+
+Reply with the list only.
+
+Text:
+<i class="slot">{text}</i></pre></details><details class="prompt"><summary>2. First-order relations<small>Relations between entities</small></summary><pre class="pr">Here is a text and a list of the things in it.
+
+Text:
+<i class="slot">{text}</i>
+
+Things:
+<i class="slot">{things}</i>
+
+List the relations between the things: each relation connects two or more of them -- who gives what to whom, who asks whom, who offers what to whom, who accepts or refuses what, who leaves whom, who has more of something than whom, who keeps or owns what, what holds or restrains what, what leaves a trace on what, who sees what, who belongs to whom, who meets whom. If the text describes two things in contrasting ways (one well off, the other badly off), write that contrast as a relation between them. Include what happens at the end of the text. Write each as one short line naming the things it connects. Leave the attributes out: nothing that describes one thing alone.
+
+Reply with the list only.</pre></details><details class="prompt"><summary>3. Higher-order relations<small>Relations between relations</small></summary><pre class="pr">Here is a text, and the relations between the things in it:
+
+Text:
+<i class="slot">{text}</i>
+
+Relations:
+<i class="slot">{first}</i>
+
+List the relations between these relations: which relation causes another, which happens in exchange for another, which prevents another, which is the reason for another, which is a sign of another. Include the reason for what each thing does at the end of the text. If the text shows a relation that the list is missing, add it. Write each as one line: (relation) causes / is in exchange for / prevents / is the reason for / is a sign of (relation). Both sides of a line must be relations from the list -- a thing on its own is not a relation -- and no relation is its own reason.
+
+Reply with the list only.</pre></details><details class="prompt"><summary>4. The connected system<small>Systematicity</small></summary><pre class="pr">Here is a text, the relations between the things in it, and the relations between those relations:
+
+Text:
+<i class="slot">{text}</i>
+
+Relations:
+<i class="slot">{first}</i>
+
+Relations between relations:
+<i class="slot">{higher}</i>
+
+The relations between relations tie some relations together into one connected system. That connected system is what carries over into another setting; a relation that appears in no tie at all stands alone and does not carry over.
+
+1. List the connected system: every relation between relations above that is part of it.
+2. List the relations that stand alone: only relations from the first list that appear in no tie at all. If there are none, write "none".
+
+Reply with the two lists only.</pre></details><details class="prompt"><summary>5. Abstraction into roles<small>Entities become roles</small></summary><pre class="pr">Here is a connected system of relations from a text:
+
+<i class="slot">{system}</i>
+
+Rewrite it so that it could fit any setting. Replace each particular thing with the part it plays in the system (for example: "the one who provides", "the one who receives"), give each part one short name and use it every time, and keep every relation and every tie between relations. One part for each thing that appears in any relation of the system: never split one thing into two parts, never merge two things into one part, and never drop one. Leave out every name from the text and every description of what a thing is like.
+
+Reply with the list of parts, then the rewritten system.</pre></details><details class="prompt"><summary>6. Story generation<small>The system in a new setting</small></summary><pre class="pr">Here is a text, and the system of relations in it: its parts, the relations between them, and the ties between those relations.
+
+Text:
+<i class="slot">{text}</i>
+
+System:
+<i class="slot">{abstract}</i>
+
+Write a short scenario <i class="slot">{setting}</i> that is analogous to the text: this whole system happens in it, between entirely different people or things. Keep the relations, not the descriptions: what the things in the text look like or are made of does not carry over. Give each part to one person or thing that belongs there, a different one for each part. Make every relation and every tie between relations actually happen or be seen in the scenario, not only be named. In particular:
+- where one part holds or restricts another, use exactly one thing to do it, and make it something that limits what the held part can do -- not a tool it simply works with;
+- where that holding leaves a lasting effect, show the effect on the held part: a trace left behind, such as a worn patch, a dent, a crease or a stain -- never the holding thing itself, and never a badge, a document or anything worn or carried;
+- where one part learns something, show what it sees or hears, and the question and the answer if there is one;
+- where one part makes a choice, show that part making it, and what it goes without because of it;
+- every person or thing plays exactly one part, and no part is left out.
+Tell it in your own way: do not reuse the text's sentences, its dialogue or the order of its events, and do not use the list's wording.
+
+On the first line, pair the parts with who or what plays them, as "part = who or what; ...". Then leave a blank line and write the scenario in ordinary prose. Do not use any of these words: <i class="slot">{banned}</i>. Do not state a lesson or a moral. Reply with the first line and the scenario only.</pre></details></details>
+<h2 id="s3">Teaching a model to recall the analogy</h2>
+<p>People rarely use an analogy unless they are prompted to. In Gick and Holyoak’s classic study (1980), 92% solved a problem by analogy with a hint and about 20% without one. I fine-tuned Gemma 4 E4B on 859 pairs of a scene and the fable it matches, and asked which fable an unseen scene brings to mind.</p><figure class="fig"><div class="hb"><div>Analogous scenes<small>correct to name it</small></div><div class="t"><i style="left:0.00%;width:86.60%;--c:var(--refuse)"></i><s style="left:0.00%"></s><em style="left:calc(86.60% + 8px)">86.6%</em></div><div>Near misses<small>one tie broken</small></div><div class="t"><i style="left:0.00%;width:81.30%;--c:var(--accept)"></i><s style="left:0.00%"></s><em style="left:calc(81.30% + 8px)">81.3%</em></div><div>Unrelated scenes<small>about a volcanic island</small></div><div class="t"><i style="left:0.00%;width:51.10%;--c:var(--accept)"></i><s style="left:0.00%"></s><em style="left:calc(51.10% + 8px)">51.1%</em></div><div></div><div class="ax"><span style="left:0.00%">0%</span><span style="left:25.00%">25%</span><span style="left:50.00%">50%</span><span style="left:75.00%">75%</span><span style="left:100.00%">100%</span><p>Answers that name The Wolf and the Dog, percent</p></div></div><figcaption><b>The model learned to name the fable, not to recognise when it fits.</b> Before fine-tuning it named the fable in at most 1% of scenes.</figcaption></figure>
+<p>A second model, trained to judge whether two scenes match, never named the fable. Training on both tasks reduced the false matches on unrelated scenes to 4 of 90, and reduced the correct ones to 245 of 479.</p>
+<h2 id="s4">Writing the procedure out in full</h2>
+<p>I then asked Gemma 4 31B to carry out the whole mapping on everyday dilemmas: list the relations, recall a story, map it and label the type of match. For a dilemma about cutting ties with an abusive relative, it wrote this query and recalled Jacob and Laban from Genesis:</p>
+<pre class="pr">CAUSE[HARMS(x, y), CUTS_TIES(y, x)] AND
+CONTRADICTS[CUTS_TIES(y, x), OBLIGATES(group, y)]</pre>
+<p>Much of the output performed the procedure without following it. The Emperor’s New Clothes came first in all 8 replies of one pilot. When I asked for a false analogy before the true one, 7 of 8 traces found the true one first and then searched for a false one to place in front. Left without instructions, the model used no analogy in any of 8 traces. I did not train on these traces, and moved to reinforcement learning.</p>
+<h2 id="s5">Can a model judge analogies?</h2>
+<p>A reward for analogy needs a reliable judge. I tested judges on 621 labelled pairs from ParallelPARC (<a href="https://arxiv.org/abs/2403.01139">2024</a>) and StoryAnalogy.</p><figure class="fig"><div class="hb"><div>Gemma 4 31B<small></small></div><div class="t"><i style="left:0.00%;width:70.50%;--c:var(--refuse)"></i><s style="left:0.00%"></s><em style="left:calc(70.50% + 8px)">70.5%</em></div><div>DeepSeek V4.1 Flash<small></small></div><div class="t"><i style="left:0.00%;width:69.90%;--c:var(--refuse)"></i><s style="left:0.00%"></s><em style="left:calc(69.90% + 8px)">69.9%</em></div><div>Always “not an analogy”<small>baseline</small></div><div class="t"><i style="left:0.00%;width:67.80%;--c:var(--plain)"></i><s style="left:0.00%"></s><em style="left:calc(67.80% + 8px)">67.8%</em></div><div></div><div class="ax"><span style="left:0.00%">0%</span><span style="left:25.00%">25%</span><span style="left:50.00%">50%</span><span style="left:75.00%">75%</span><span style="left:100.00%">100%</span><p>Pairs judged as labelled, percent</p></div></div><figcaption><b>The best judge was less than 3 points above a constant answer.</b> Gemma accepted 75 of the 200 labelled analogies.</figcaption></figure>
+<p>Part of the error comes from the labels, because several close analogies also fit Gentner’s literal similarity. The result still changed my approach. In later environments the reward came from whether a story helps with other situations of the same structure, and not from a judgement that it is analogous. That design led to <a href="../warrior-mode-collapse/">a different failure</a>.</p>
+<h2 id="s6">Limitations</h2><ul><li>One seed for the recall models. Part of the test scenes were written by Claude Sonnet.</li><li>The checks on the 31B traces are small pilots of 8 replies.</li></ul>
+</div>
+</div><p style="width:min(41.5rem,100% - 2.2rem);margin:3rem auto;font:500 1.1rem/1.4 var(--sans)"><a href="../">← All 23 MARS posts</a></p>
+</article>
+</main>
+<footer class="foot">© 2026 Suzume</footer>
+<div class="contact" id="contact" popover aria-label="Contact">
+  <p>If you like what I do — or disagree with any of it — I'd like to hear from you.</p>
+  <dl><div><dt>Email</dt><dd><a href="mailto:arungbemiADavid@outlook.com">Send me an email →</a></dd></div><div><dt>GitHub</dt><dd><a href="https://github.com/suzume-hue">suzume-hue</a></dd></div><div><dt>Writing</dt><dd><a href="https://suzume1.medium.com/">suzume1.medium.com</a></dd></div></dl>
+</div>
+</body>
+</html>

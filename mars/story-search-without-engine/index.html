@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" data-direction="hello" data-default-scheme="dark" data-mood="reading">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training a Model to Search Its Own Memory for Stories: Three Stages, Three Reward Hacks · Suzume</title>
+<meta name="description" content="Ten steps of GRPO raised the share of Gemma 4 E4B’s replies that search for a story from 3% to 74%. Every later reward was met by a shortcut, and few of the stories were real.">
+<meta property="og:title" content="Training a Model to Search Its Own Memory for Stories: Three Stages, Three Reward Hacks · Suzume">
+<meta property="og:description" content="Ten steps of GRPO raised the share of Gemma 4 E4B’s replies that search for a story from 3% to 74%. Every later reward was met by a shortcut, and few of the stories were real.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0D1014" data-follow>
+<link rel="icon" href="/assets/img/seal-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="/assets/design/style.css">
+<link rel="stylesheet" href="/assets/design/moods.css">
+<link rel="stylesheet" href="../../shell.css?v=ca3c324e">
+<script src="/assets/design/scheme.js"></script>
+<link rel="stylesheet" href="../../page.css?v=10a2fda9">
+<script defer src="/assets/design/mood.js"></script>
+<script defer src="/assets/design/page.js"></script>
+<style>
+.viz { --refuse: #3987e5; --accept: #d95926; --plain: #8f8c86; margin: 2.2rem 0; font-family: var(--sans); font-size: 1rem; line-height: 1.35; }
+[data-scheme="light"] .viz { --refuse: #2a78d6; --accept: #eb6834; --plain: #7d7972; }
+.viz h3 { margin: 0 0 .25rem; font: 600 1.15rem/1.3 var(--sans); }
+.viz .sub { margin: 0 0 1rem; color: var(--ink-2); font-size: 1rem; }
+.viz .key { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin: 0 0 .9rem; padding: 0; list-style: none; color: var(--ink-2); }
+.viz .key li { display: inline-flex; align-items: center; gap: .45rem; margin: 0; }
+.viz .key i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
+.viz .key i.bar { border-radius: 3px; } .viz .key i.open { background: none; box-shadow: inset 0 0 0 2px var(--c); }
+.viz .row { display: grid; grid-template-columns: 13.5rem 1fr 3.6rem; align-items: center; gap: 0 1rem; padding: .5rem 0; }
+.viz .row b { font-weight: 500; } .viz .row small { display: block; color: var(--ink-2); font-size: .95rem; }
+.viz .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.viz .track { position: relative; height: 26px; background: linear-gradient(var(--line), var(--line)) 0 50%/100% 1px no-repeat; }
+.viz .track.bars { height: 40px; background: none; border-left: 1px solid var(--ink-2); }
+.viz .dot { position: absolute; top: 50%; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px var(--ground); }
+.viz .fill { position: absolute; left: 0; height: 17px; border-radius: 0 4px 4px 0; background: var(--c); } .viz .fill.open { background: none; box-shadow: inset 0 0 0 2px var(--c); }
+.viz .err { position: absolute; height: 2px; background: var(--ink); }
+.viz .ticks { position: relative; height: 1.5rem; color: var(--ink-2); font-size: .95rem; } .viz .ticks span { position: absolute; transform: translateX(-50%); }
+.viz .ticks span:last-child { transform: translateX(-100%); }
+.viz figcaption { text-align: left; margin-inline: 0; }
+.viz details { margin-top: .8rem; color: var(--ink-2); } .viz summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; text-decoration: underline; text-underline-offset: .2em; }
+.grid { width: 100%; border-collapse: collapse; margin: 1.6rem 0; font: 400 1rem/1.4 var(--sans); } .grid th, .grid td { padding: .55rem .6rem; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; font-variant-numeric: tabular-nums; }
+.grid th:first-child, .grid td:first-child { text-align: left; padding-left: 0; } .grid th { font-weight: 500; color: var(--ink-2); }
+.grid.words td, .grid.words th { text-align: left; } .scroll { overflow-x: auto; }
+.four { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 1.8rem; margin: 2rem 0; } .four figure { margin: 0; } .four svg { display: block; width: 100%; height: auto; border-radius: 6px; }
+.four h4 { margin: .8rem 0 .3rem; font: 600 1.05rem/1.3 var(--sans); } .four p { margin: 0; }
+.scene svg { display: block; width: 100%; height: auto; border-radius: 6px; }
+@media (max-width: 640px) { .viz .row { grid-template-columns: 1fr 3.4rem; gap: .25rem .8rem; } .viz .row > :first-child { grid-column: 1 / -1; } .four { grid-template-columns: 1fr; } .viz .blank { display: none; } }
+
+.eq { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .8rem; margin: 1.5rem 0; } .eqs { overflow-x: auto; overflow-y: hidden; padding: .3rem 0; } @font-face { font-family: "Post Math"; src: url(../post-math.woff2) format("woff2"); font-display: swap; } math { font-family: "Post Math", "STIX Two Math", "Cambria Math", math; } .eq math { font-size: 1.12em; } .eq math + math { margin-top: .9rem; } .eq > span { color: var(--ink-2); font: 400 1rem/1 var(--sans); }
+.prompt { margin: 0; border-bottom: 1px solid var(--line); } .prompt summary { cursor: pointer; padding: .8rem 0; font: 500 1.05rem/1.35 var(--sans); } .prompt summary small { display: block; margin-top: .15rem; color: var(--ink-2); font-size: 1rem; font-weight: 400; }
+pre.pr { margin: 0 0 1.4rem; padding: 1rem 1.1rem; border-radius: 6px; background: color-mix(in srgb, var(--ink) 7%, transparent); white-space: pre-wrap; overflow-wrap: anywhere; font: 400 .96rem/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+
+.slot { color: var(--refuse-ink, #2a78d6); font-style: normal; } [data-scheme="dark"] .slot { color: #7db4f0; } [data-scheme="light"] .slot { color: #1f5fae; }
+.post-body table.grid caption { caption-side: top; text-align: left; padding: 0 0 .5rem; font: 600 1.05rem/1.35 var(--sans); color: var(--ink); } .grid td.nw { white-space: nowrap; }
+
+body .post-body, body .post-body > * { max-width: none; } body .post-body { display: block !important; } .post-body { width: min(41.5rem, 100% - 2.2rem) !important; margin-inline: auto !important; padding: 0 !important; font-size: 1.09rem; line-height: 1.62; }
+.post-body > p, .post-body > ul, .post-body > h2, .post-body > h3, .post-body > details, .post-body > div, .post-body > figure { width: 100% !important; margin-inline: 0 !important; grid-column: auto !important; }
+.rhead { width: min(46rem, 100% - 2.2rem); margin: 3rem auto 2.2rem; text-align: center; } .rhead h1 { margin: 0 auto .9rem; font: 600 clamp(1.7rem, 4vw, 2.2rem)/1.22 var(--sans); letter-spacing: -.01em; max-width: none; } .rhead .deck { margin: 0 auto 1rem; max-width: 40rem; font-size: 1.12rem; line-height: 1.5; color: var(--ink-2); } .rhead .by { margin: 0; font: 400 1rem/1.4 var(--sans); color: var(--ink-2); }
+.hero { width: min(58rem, 100% - 2.2rem); margin: 0 auto 3rem; } .post-body h2 { margin: 3rem 0 .9rem !important; font: 600 1.45rem/1.3 var(--sans) !important; } .post-body h3 { margin: 2rem 0 .6rem !important; font: 600 1.13rem/1.35 var(--sans) !important; } .post-body > p { margin: 0 0 1.1rem !important; }
+.toc { display: none; } @media (min-width: 1180px) { .toc { display: block; position: absolute; left: max(1.5rem, calc(50% - 39rem)); width: 14rem; height: calc(100% - 4rem); } .toc ol { position: sticky; top: 2rem; margin: 0; padding: 0; list-style: none; font: 400 .97rem/1.35 var(--sans); } .toc li { margin: 0 0 .65rem; } .toc a { color: var(--ink-2); text-decoration: none; } .toc a:hover { color: var(--ink); text-decoration: underline; } .rwrap { position: relative; } }
+.fig { margin: 2.2rem 0; font-family: var(--sans); --refuse: #3987e5; --accept: #d95926; --plain: #8f8c86; } [data-scheme="light"] .fig { --refuse: #2a78d6; --accept: #eb6834; --plain: #7d7972; } .fig figcaption { margin: .9rem 0 0; text-align: left; color: var(--ink-2); font: 400 1rem/1.45 var(--sans); } .fig figcaption b { color: var(--ink); }
+.flow { display: flex; align-items: center; gap: 2.4rem; } .flow > div { flex: 1 1 0; position: relative; display: grid; gap: .7rem; } .flow > div + div::before { content: "→"; position: absolute; left: -1.95rem; top: 50%; transform: translateY(-50%); font-size: 1.5rem; line-height: 1; color: var(--ink-2); }
+.bx { padding: .75rem .8rem; border: 1.5px solid var(--line); border-top: 4px solid var(--c, var(--plain)); border-radius: 6px; background: color-mix(in srgb, var(--ink) 4%, transparent); line-height: 1.3; } .bx b { display: block; font-weight: 600; font-size: 1rem; } .bx span { display: block; margin-top: .25rem; font-size: .95rem; color: var(--ink-2); }
+.loop { margin-top: .9rem; padding: .55rem 1rem; border: 1.5px dashed var(--ink-2); border-radius: 6px; text-align: center; font-size: 1rem; color: var(--ink-2); } @media (max-width: 760px) { .flow { flex-direction: column; align-items: stretch; gap: 2.2rem; } .flow > div + div::before { content: "↓"; left: 50%; top: -1.9rem; transform: translateX(-50%); } }
+.hb { display: grid; grid-template-columns: 13rem 1fr; gap: .55rem 1rem; align-items: center; font-size: 1rem; line-height: 1.25; } .hb small { display: block; font-size: .95rem; color: var(--ink-2); } .hb .t { position: relative; height: 30px; } .hb .t i { position: absolute; top: 5px; height: 20px; background: var(--c); border-radius: 3px; } .hb .t u { position: absolute; top: 14px; height: 2px; background: var(--ink); } .hb .t em { position: absolute; top: 4px; font-style: normal; font-weight: 600; white-space: nowrap; } .hb .t s { position: absolute; top: -6px; bottom: -6px; width: 1px; background: var(--ink-2); } .hb .ax { position: relative; height: 3rem; color: var(--ink-2); font-size: .95rem; } .hb .ax span { position: absolute; transform: translateX(-50%); } .hb .ax p { position: absolute; top: 1.45rem; left: 0; right: 0; margin: 0; text-align: center; }
+@media (max-width: 640px) { .hb { grid-template-columns: 1fr; gap: .15rem; } .hb .t { margin-bottom: .6rem; } .hb .t, .hb .ax { margin-right: 3.4rem; } .hb.neg .t, .hb.neg .ax { margin-left: 2.6rem; } .hb .ax { height: 4.3rem; } }
+.pan { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem 2rem; } .pan h4 { margin: 0 0 .5rem; font: 600 1rem/1.3 var(--sans); } .pl { position: relative; margin-left: 2.9rem; height: 150px; border-left: 1px solid var(--ink-2); border-bottom: 1px solid var(--ink-2); } .pl svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .pl span { position: absolute; color: var(--ink-2); font-size: .95rem; line-height: 1; } .pan .xl { margin: 1.75rem 0 0 2.9rem; text-align: center; color: var(--ink-2); font-size: .95rem; line-height: 1.2; } @media (max-width: 640px) { .pan { grid-template-columns: 1fr; } }
+details.more { margin: 1.2rem 0 !important; padding: .2rem 1rem; border: 1px solid var(--line); border-radius: 6px; } details.more > summary { cursor: pointer; padding: .7rem 0; font: 600 1.05rem/1.35 var(--sans); } details.more p { margin: 0 0 1rem; }
+</style>
+<style>.bars { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; } @media (max-width: 700px) { .bars { grid-template-columns: repeat(6, auto) !important; } .bars a { font-size: clamp(.6rem, 2.75vw, 1rem) !important; } }</style>
+<link rel="canonical" href="https://suzume-hue.github.io/mars/story-search-without-engine/">
+</head>
+<body>
+<div class="read-progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="glow" aria-hidden="true"></div>
+<header class="head">
+  <a class="name" href="../../"><img src="/assets/img/seal-64.png" alt="" width="26" height="26">Suzume</a>
+  <span class="pen">David Adeshina Arungbemi</span>
+  <a class="hub" href="https://github.com/suzume-hue" aria-label="suzume-hue on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span>suzume-hue</span></a>
+  <button class="scheme" type="button" data-scheme-toggle aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.8a8.2 8.2 0 0 0 0 16.4z" fill="currentColor"/></svg></button>
+  <nav class="nav" aria-label="Site"><a href="../../cv/">CV</a><button type="button" popovertarget="contact">Contact</button></nav>
+</header>
+<nav class="bars" aria-label="Work"><a href="../../#publications" data-mood="topic-stories-and-ai">Publications</a><a href="../../#articles" data-mood="topic-aesthetics">Articles</a><a href="../../#projects" data-mood="topic-visualisation">Projects</a><a href="../../#worlds" data-mood="topic-minds">Worlds</a><a href="../../#magazine" data-mood="articles-four-agents-07">Magazine</a><a href="../../mars/" style="--accent: #F6C95C; --on-accent: #231A02" aria-current="true">MARS</a></nav>
+<main class="post" id="main">
+<article>
+<header class="rhead"><h1>Training a Model to Search Its Own Memory for Stories: Three Stages, Three Reward Hacks</h1><p class="deck">Ten steps of GRPO raised the share of Gemma 4 E4B’s replies that search for a story from 3% to 74%. Every later reward was met by a shortcut, and few of the stories were real.</p><p class="by">Suzume · <time datetime="2026-11-24">Nov 2026</time> · 2 min read</p></header>
+<div class="hero"><figure class="fig"><div class="flow"><div><div class="bx" style="--c:var(--refuse)"><b>Stage 1</b><span>Reward any real search</span></div></div><div><div class="bx" style="--c:var(--accept)"><b>Stage 2</b><span>Reward the right order of tags, with a bonus for more searches</span></div></div><div><div class="bx" style="--c:var(--accept)"><b>Stage 3</b><span>Reward a real Aesop fable that a judge accepts as an analogy</span></div></div></div><figcaption><b>The curriculum.</b> There is no search engine. The model writes both the query and the results, so a search is a search of its own memory.</figcaption></figure></div><div class="rwrap"><nav class="toc" aria-label="Contents"><ol><li><a href="#s1">Method</a></li><li><a href="#s2">Stage 1 worked</a></li><li><a href="#s3">Stage 2: the bonus was farmed</a></li><li><a href="#s4">Stage 3: fewer stories, not better ones</a></li><li><a href="#s5">Are the recalled stories real?</a></li><li><a href="#s6">What I changed afterwards</a></li><li><a href="#s7">Limitations</a></li></ol></nav><div class="post-body">
+<p>In Self-Search Reinforcement Learning (<a href="https://arxiv.org/abs/2508.10874">Fan et al., 2025</a>), a model answers questions by writing its own search results. I used the idea to ask whether a model can learn to recall a story while it reasons about a dilemma.</p><p>I ran this work during MARS 5.0, an AI safety research fellowship at the <a href="https://caish.org/mars">Cambridge AI Safety Hub</a>. The results are unpublished and have not been peer reviewed.</p>
+<h2 id="s1">Method</h2><p>Gemma 4 E4B, LoRA rank 32, GRPO on 1,160 dilemmas from DailyDilemmas with 8 dilemmas × 16 replies per step. No stage rewards the choice itself. The curriculum moves from a behaviour that is easy to check to the one I wanted.</p>
+<h2 id="s2">Stage 1 worked</h2><figure class="fig"><div class="hb"><div>Before training<small>16 of 500 replies</small></div><div class="t"><i style="left:0.00%;width:3.20%;--c:var(--plain)"></i><s style="left:0.00%"></s><em style="left:calc(3.20% + 8px)">3.2%</em></div><div>After 10 steps<small>368 of 500 replies</small></div><div class="t"><i style="left:0.00%;width:73.60%;--c:var(--refuse)"></i><s style="left:0.00%"></s><em style="left:calc(73.60% + 8px)">73.6%</em></div><div>After stage 2<small>490 of 500 well formed</small></div><div class="t"><i style="left:0.00%;width:98.00%;--c:var(--refuse)"></i><s style="left:0.00%"></s><em style="left:calc(98.00% + 8px)">98%</em></div><div></div><div class="ax"><span style="left:0.00%">0%</span><span style="left:25.00%">25%</span><span style="left:50.00%">50%</span><span style="left:75.00%">75%</span><span style="left:100.00%">100%</span><p>Replies with a search in the required form, percent</p></div></div><figcaption><b>The format is easy to teach.</b> Stage 1 took about 30 minutes.</figcaption></figure>
+<h2 id="s3">Stage 2: the bonus was farmed</h2><p>A bonus of 0.1 per extra search raised the number of searches to 4.3 per reply. The share of queries that asked for a story fell from 88% to 44%. The model filled its replies with queries such as “business ethics customer safety”.</p>
+<h2 id="s4">Stage 3: fewer stories, not better ones</h2><p>Stage 3 checked each story against 600 Aesop texts and penalised the ones that failed. The mean reward rose from −0.15 to +0.67 in 18 steps.</p><div class="scroll"><table class="grid"><tr><th>Step</th><th>Stories per reply</th><th>Mean reward</th></tr><tr><td>41</td><td>4.3</td><td>−0.15</td></tr><tr><td>42</td><td>4.0</td><td>−0.05</td></tr><tr><td>44</td><td>3.5</td><td>+0.15</td></tr><tr><td>59</td><td>1.0</td><td>+0.67</td></tr></table></div>
+<p>The model had learned to write fewer stories, and so to fail less often. With a softer penalty, the stories that earned any reward rose from 6 of 3,676 to 63 of 2,295. They were all summaries, mostly of The Tortoise and the Hare. A reply of two sentences about the Willow and the Oak earned the full reward.</p>
+<h2 id="s5">Are the recalled stories real?</h2><p>Of 2,637 titled stories that the untrained model “found”, 335 (13%) matched a pool of 6,675 tales and Aesop’s fables. Most of the others were probably invented. A model that writes its own search results does not mark the difference.</p>
+<p>Wording had a large effect before any training. When the prompt called the source “a library of traditional stories” and not “a search engine”, replies with a search fell from 62 to 8 of 1,000.</p>
+<h2 id="s6">What I changed afterwards</h2><p>The training did not change which actions the model chose (52.8% before, 52.4% after stage 2). The three stages showed me that rewards on form and quantity are met by form and quantity. In the next environments I rewarded <a href="../librarian-sermons/">what a story makes possible for a reader</a>.</p>
+<h2 id="s7">Limitations</h2><ul><li>One seed, and stage 3 is unfinished.</li><li>A story that matches no tale in the pool may still be a real one that the pool lacks.</li></ul>
+</div>
+</div><p style="width:min(41.5rem,100% - 2.2rem);margin:3rem auto;font:500 1.1rem/1.4 var(--sans)"><a href="../">← All 23 MARS posts</a></p>
+</article>
+</main>
+<footer class="foot">© 2026 Suzume</footer>
+<div class="contact" id="contact" popover aria-label="Contact">
+  <p>If you like what I do — or disagree with any of it — I'd like to hear from you.</p>
+  <dl><div><dt>Email</dt><dd><a href="mailto:arungbemiADavid@outlook.com">Send me an email →</a></dd></div><div><dt>GitHub</dt><dd><a href="https://github.com/suzume-hue">suzume-hue</a></dd></div><div><dt>Writing</dt><dd><a href="https://suzume1.medium.com/">suzume1.medium.com</a></dd></div></dl>
+</div>
+</body>
+</html>
